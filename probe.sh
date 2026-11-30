@@ -3,10 +3,11 @@
 # status=up khi HTTP 200 (và với health: body có "ok":true); down nếu 2 lần thử đều lỗi (cách nhau 10s).
 set -u
 mode="${1:-shallow}"
+APP="${PROBE_APP_BASE:-https://app.thanmoi.vn}"   # chỉ đổi khi diễn tập phát hiện sự cố (THA-12184)
 if [ "$mode" = deep ]; then
-  targets="health_deep|https://app.thanmoi.vn/api/health?deep=1|json"
+  targets="health_deep|$APP/api/health?deep=1|json"
 else
-  targets="health|https://app.thanmoi.vn/api/health|json
+  targets="health|$APP/api/health|json
 landing|https://thanmoi.vn/|none"
 fi
 body=$(mktemp); trap 'rm -f "$body"' EXIT
